@@ -1,0 +1,82 @@
+<main class="flex px-24 py-28 bg-[#F8F7F1] items-center justify-between">
+  <div class="">
+    <h1 class="text-5xl font-bold mb-8">
+      Digital Marketing <br> for <span class="text-green-800">Nonprofits</span> <br>
+      That Makes <br> an Impact
+    </h1>
+    <p class="text-lg-5 text-gray-600 mb-10">AfrikTalent Bridge Global helps NGOs increase visibility, donor engagement,
+      <br>
+      and fundraising performance through
+      cost-effective digital strategies delivered <br> by skilled African professionals.
+    </p>
+    <button class="bg-green-800 px-4 py-2 rounded text-white text-sm mr-6 hover:bg-green-700">Get Started</button>
+    <button class="border border-gray-200 px-3 py-2 rounded text-black text-sm hover:bg-yellow-400">View Our
+      Services</button>
+  </div>
+
+
+  <div class="shadow-xl bg-white rounded-lg px-16 py-10 mr-12 mb-10">
+    <div class="flex">
+      <img src="download.svg" alt="" class="bg-slate-100 p-3 rounded-md mr-3 mb-5">
+      <div>
+        <h2 class="text-lg font-bold">50-70%</h2>
+        <p>Lower marketing costs</p>
+      </div>
+    </div>
+
+    <div class="flex">
+      <img src="globe.svg" alt="" class="bg-yellow-100 p-3 rounded-md mr-3 mb-5">
+      <div>
+        <h2 class="text-lg font-bold">50-70%</h2>
+        <p>Lower marketing costs</p>
+
+      </div>
+    </div>
+
+
+    <div class="flex">
+      <img src="people.svg" alt="" class="bg-slate-100 p-3 rounded-md mr-3 mb-5">
+      <div>
+        <h2 class="text-lg font-bold">50-70%</h2>
+        <p>Lower marketing costs</p>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<div class=" bg-[#F4F9F5]">
+  <div class="text-center">
+    <p class="text-green-500 mb-3 pt-15">Our Services</p>
+    <h2 class="text-3xl font-semibold mb-5">Everything you need <br> to grow your nonprofit</h2>
+    <p class="mb-15">We provide comprehensive digital marketing solutions tailored specifically for <br> nonprofits working
+      in Africa and beyond.</p>
+  </div>
+
+  <section class="bg-[#f4f8f5] py-16 px-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-6xl mx-auto">
+      @for (service of services; track service.title) {
+      <div class="flex flex-col items-start">
+        <div class="w-11 h-11 bg-[#034b32] text-white rounded-lg flex items-center justify-center text-lg mb-5">
+          <i [class]="service.icon"></i>
+        </div>
+        <h3 class="text-lg font-bold text-gray-900 mb-3">
+          {{ service.title }}
+        </h3>
+        <p class="text-gray-600 text-sm leading-relaxed mb-5">
+          {{ service.describe }}
+        </p>
+
+        <a [routerLink]="service.link"
+          class="group text-[#034b32] font-semibold text-sm inline-flex items-center gap-2">
+          Learn more
+          <i class="fa-solid fa-arrow-right transition-transform duration-200 group-hover:translate-x-1"></i>
+        </a>
+
+      </div>
+      }
+    </div>
+     <button class="bg-[#034b32] text-white rounded-sm py-2 px-3 block mx-auto mt-20"> View All Services <i class="fa-solid fa-arrow-right"></i></button>
+  </section>
+</div>
