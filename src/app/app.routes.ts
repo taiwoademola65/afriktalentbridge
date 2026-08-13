@@ -5,8 +5,7 @@ import { Services } from './services/services';
 import { Contacts } from './contacts/contacts';
 
 export const routes: Routes = [
-  {path: '', component: Home},
-  {path:'home', component:Home},
+  {path:'', component:Home},
   {path: 'about', component: About},
   {path: 'services', component: Services},
   {path: 'contact', component: Contacts},

@@ -80,3 +80,117 @@
      <button class="bg-[#034b32] text-white rounded-sm py-2 px-3 block mx-auto mt-20"> View All Services <i class="fa-solid fa-arrow-right"></i></button>
   </section>
 </div>
+
+
+<section class="max-w-6xl mx-auto py-16 px-2">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-25 items-center">
+
+    <div>
+      <span class="text-[#034b32] font-semibold text-sm tracking-wide">Why Choose Us</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2 mb-6">
+        What Makes Us Different
+      </h2>
+      <p class="text-gray-600 leading-relaxed mb-8">
+        We bridge the gap between international NGOs needing affordable marketing support and talented African digital professionals seeking global work opportunities.
+      </p>
+
+      <!-- Feature Checklist Loop -->
+      <div class="space-y-6">
+        @for (item of features; track item.title) {
+          <div class="flex items-start gap-3">
+            <i class="fa-regular fa-circle-check text-[#034b32] text-xl shrink-0 mt-0.5"></i>
+            <p class="text-gray-600 leading-normal text-sm md:text-base">
+              <strong class="text-gray-900 font-bold">{{ item.title }}</strong> 
+              {{ item.description }}
+            </p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: Stats Card with Yellow Backdrop -->
+    <div class="relative max-w-sm mx-auto w-full lg:max-w-md">
+      
+      <!-- Yellow Accent Layer Behind Card -->
+      <div class="absolute inset-0 bg-[#f6f0d8] rounded-3xl translate-x-3 -translate-y-3"></div>
+
+      <!-- Main White Floating Card -->
+      <div class="relative bg-white rounded-3xl p-8 md:p-10 shadow-xl space-y-6">
+        
+        <!-- Stats Loop -->
+        @for (stat of stats; track stat.value; let last = $last) {
+          <div class="text-center">
+            <h3 class="text-2xl md:text-3xl font-extrabold mb-2" [class]="stat.colorClass">
+              {{ stat.value }}
+            </h3>
+            <p class="text-gray-600 text-xs md:text-sm max-w-xs mx-auto leading-relaxed">
+              {{ stat.label }}
+            </p>
+          </div>
+
+          <!-- Divider line between items (hides after the last item) -->
+          @if (!last) {
+            <hr class="border-gray-200 my-6" />
+          }
+        }
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+
+<section class="bg-green-800 text-white py-16 px-6 md:px-12 ">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    
+    <!-- LEFT SIDE: Content & Call-to-Action Buttons -->
+    <div class="lg:col-span-6 space-y-6">
+      <h2 class="text-3xl md:text-4xl font-extrabold leading-tight">
+        Ready to Transform <br class="hidden sm:inline" />
+        Your Digital Presence?
+      </h2>
+      
+      <p class="text-emerald-100/100 text-sm md:text-base leading-relaxed max-w-lg">
+        Let us help you increase visibility, engage more donors, and maximize your fundraising potential with our cost-effective digital marketing strategies.
+      </p>
+      
+      <!-- Buttons -->
+      <div class="flex flex-wrap items-center gap-4 pt-2">
+        <a [routerLink]="consultationLink" class="bg-white hover:bg-[#c1e2cb] text-[#034b32] font-bold px-6 py-3.5 rounded-md text-sm inline-flex items-center gap-2.5 transition-colors">
+          Get a Free Consultation
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+        
+        <a [routerLink]="servicesLink" class="bg-white hover:bg-gray-100 text-gray-900 font-bold px-6 py-3.5 rounded-md text-sm transition-colors">
+          Explore Services
+        </a>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE: Features Loop -->
+    <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-8">
+      @for (feature of ctaFeatures; track feature.title) {
+        <div class="space-y-3">
+          <!-- Icon Box -->
+          <div class="w-10 h-10 rounded-sm border border-white/20 bg-white/10 flex items-center justify-center text-white text-base">
+            <i [class]="feature.icon"></i>
+          </div>
+
+          <!-- Feature Title -->
+          <h3 class="text-md font-bold text-white">
+            {{ feature.title }}
+          </h3>
+
+          <!-- Feature Description -->
+          <p class="text-gray-100 text-sm leading-relaxed">
+            {{ feature.description }}
+          </p>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

@@ -1,6 +1,14 @@
 <nav
-  class="navbar bg-[#F8F7F1] backdrop-blur-sm bg-transparent flex items-center shadow justify-between px-24 py-3 sticky top-0">
-  <img src="logo.png" alt="" width="60">
+  class="navbar bg-[#F8F7F1] backdrop-blur-sm bg-transparent flex items-center shadow justify-between px-24 py-3 sticky top-0 left-0 w-full z-[999]">
+  <div class="flex items-center gap-3">
+    <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center p-1 shrink-0">
+      <img src="logo.png" alt="AfrikTalent Bridge Global logo" class="w-full h-full object-contain" />
+    </div>
+    <div class="leading-tight">
+      <span class="font-bold text-base block text-gray-900">AfrikTalent</span>
+      <span class="font-bold text-sm block text-[#f59e0b]">Bridge Global</span>
+    </div>
+  </div>
 
   <ul class="nav-links inline-flex">
     @for (item of navItems; track item.path) {
@@ -11,5 +19,113 @@
   </ul>
   <button class="bg-green-800 text-sm px-3 py-2 text-white rounded">Get Started</button>
 </nav>
+
+
+
 <router-outlet />
 
+<footer class="bg-green-800/98 text-white pt-16 pb-10 px-6 md:px-12">
+  <div class="max-w-7xl mx-auto">
+    
+    <!-- TOP GRID: Brand, Navigation Lists & Newsletter -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-16">
+      
+      <!-- Column 1: Brand Info & Contact -->
+      <div class="lg:col-span-4 space-y-5">
+        <!-- Logo Header -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center p-1 shrink-0">
+            <img src="logo.png" alt="AfrikTalent Bridge Logo" class="w-full h-full object-contain" />
+          </div>
+          <div class="leading-tight">
+            <span class="font-bold text-base block text-white">AfrikTalent</span>
+            <span class="font-bold text-sm block text-[#f59e0b]">Bridge Global</span>
+          </div>
+        </div>
+
+        <!-- Tagline -->
+        <p class="text-emerald-100/80 text-sm leading-relaxed max-w-sm">
+          Empowering NGOs with cost-effective digital marketing strategies delivered by skilled African professionals.
+        </p>
+
+        <!-- Contact List Loop -->
+        <ul class="space-y-3 pt-1">
+          @for (info of contactInfo; track info.text) {
+            <li class="flex items-center gap-3 text-emerald-100/90 text-sm">
+              <i [class]="info.icon" class="w-4 text-center"></i>
+              <span>{{ info.text }}</span>
+            </li>
+          }
+        </ul>
+
+        <!-- Social Icons Loop -->
+        <div class="flex items-center gap-4 pt-2">
+          @for (social of socialLinks; track social.label) {
+            <a 
+              [href]="social.url" 
+              target="_blank" 
+              [attr.aria-label]="social.label" 
+              class="text-emerald-100/80 hover:text-white transition-colors"
+            >
+              <i [class]="social.icon" class="text-lg"></i>
+            </a>
+          }
+        </div>
+      </div>
+
+      <!-- Columns 2, 3 & 4: Dynamic Navigation (Services, Company, Legal) -->
+      <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 gap-8">
+        @for (section of navSections; track section.title) {
+          <div>
+            <h3 class="font-bold text-white text-base mb-4">
+              {{ section.title }}
+            </h3>
+            <ul class="space-y-3">
+              @for (link of section.links; track link.label) {
+                <li>
+                  <a [routerLink]="link.path" class="text-emerald-100/80 hover:text-white text-sm transition-colors">
+                    {{ link.label }}
+                  </a>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+
+      <!-- Column 5: Newsletter Section -->
+      <div class="lg:col-span-3 space-y-4">
+        <h3 class="font-bold text-white text-base">Newsletter</h3>
+        
+        <p class="text-emerald-100/80 text-sm leading-relaxed">
+          Get nonprofit marketing insights delivered to your inbox.
+        </p>
+
+        <form (submit)="$event.preventDefault(); onSubscribe(emailInput)" class="space-y-3 pt-1">
+          <input 
+            #emailInput
+            type="email" 
+            placeholder="Enter your email" 
+            class="w-full bg-[#023b27] border border-emerald-700/60 text-white placeholder-emerald-200/50 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-emerald-400" 
+            required
+          />
+          <button 
+            type="submit" 
+            class="w-full bg-[#f59e0b] hover:bg-[#e08e00] text-gray-950 font-bold py-3 rounded-lg text-sm transition-colors"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM ROW: Divider & Copyright -->
+    <div class="border-t border-emerald-800/80 pt-8">
+      <p class="text-emerald-100/70 text-xs md:text-sm">
+        &copy; {{ currentYear }} AfrikTalent Bridge Global LTD. All rights reserved.
+      </p>
+    </div>
+
+  </div>
+</footer>

@@ -7,6 +7,24 @@ interface service {
   link: string
 }
 
+interface item {
+  title: string;
+  description: string;
+}
+
+interface stat {
+  colorClass: string;
+  value: string;
+  label: string;
+}
+
+interface feature {
+  title: string;
+  description: string;
+  icon: string;
+}
+
+
 @Component({
   selector: 'app-home',
   imports: [RouterLink],
@@ -14,6 +32,9 @@ interface service {
   styleUrl: './home.css',
 })
 export class Home {
+
+  consultationLink = '/contact';
+  servicesLink = '/services';
   services: service[] = [
     {
       icon: 'fa-solid fa-chart-line',
@@ -54,4 +75,30 @@ export class Home {
     },
   ]
 
+
+  features: item[] = [
+    { title: '50-70% Lower Costs', description: 'Significant savings compared to US-based agencies without compromising on quality or results.' },
+
+    { title: 'Nonprofit Specialization', description: ' Deep expertise in nonprofit marketing, fundraising, and donor engagement strategies.' },
+
+    { title: "Passion for Africa's Development", description: "We're driven by a genuine commitment to empowering organizations making a difference in Africa." },
+
+    { title: "Remote Global Team", description: "Scalable service delivery through our distributed team of skilled African digital professionals." },
+  ]
+
+  stats: stat[] = [
+    { value: '60%', label: 'of NGOs report limited internal capacity in digital marketing', colorClass: 'text-[#034b32]' },
+
+    { value: '<30%', label: 'effectively use data-driven marketing strategies', colorClass: 'text-[#d97706]' },
+
+    { value: '$10K', label: 'monthly Google Ads grant often underutilized', colorClass: 'text-[#034b32]' },
+  ]
+
+  ctaFeatures: feature[] = [
+    { title: 'Quick Turnaround', description: 'Fast response times and efficient project delivery to meet your timeline', icon: 'fa-regular fa-calendar-days' },
+
+    { title: 'Dedicated Support', description: 'Personal account management and responsive customer service.', icon: 'fa-solid fa-phone' },
+  ]
+
+ 
 }
