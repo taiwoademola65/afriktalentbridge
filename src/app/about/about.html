@@ -1,2 +1,56 @@
+<main class="mx-auto bg-green-800/98 h-100 text-center py-20">
+  <h1 class="font-bold text-5xl text-white mb-8">About AfrikTalent <span class="text-amber-400"> <br> Bridge Global</span></h1>
+  <p class="text-white text-md">Bridging the gap between international NGOs and talented African digital <br> professionals to create lasting impact.
+  </p>
+</main>
 
-<h1>Welcome to About Page</h1>
+<section class="flex bg-white px-24 py-25 gap-28">
+  <img src="https://afriktalentbridge.com/images/digital-marketing.webp" alt="" class="w-100 h-70 rounded-lg">
+  <div>
+    <small class="text-green-900 text-lg font-bold">Our Mission</small>
+    <h2 class="font-bold text-2xl mb-6 mt-2">Empowering NGOs <br> Through Digital Excellence</h2>
+    <p class="text-gray-700">AfrikTalent Bridge Global is a digital marketing agency that helps NGOs with projects in Africa increase their visibility, donor engagement, and fundraising performance through cost-effective digital strategies delivered by skilled African professionals.  <br> <br>
+    
+    Many nonprofit organizations operating in Africa struggle with digital visibility, donor engagement, and online fundraising. Despite the rapid growth of digital communication, thousands of NGOs still rely on outdated marketing strategies, resulting in low donor retention, poor campaign reach, and limited global awareness of their programs. <br> <br>
+
+    According to nonprofit sector studies, over 60% of NGOs report limited internal capacity in digital marketing, while less than 30% effectively use data-driven marketing strategies like the $10,000 monthly Google Ads grant.
+    </p>
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto py-16 px-6">
+  <!-- Section Header -->
+  <div class="text-center max-w-2xl mx-auto mb-16">
+    <span class="text-[#034b32] font-semibold text-sm tracking-wide">Our Values</span>
+    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2 mb-4">
+      What Drives Us
+    </h2>
+    <p class="text-gray-600 text-sm md:text-base leading-relaxed">
+      Our core values guide every decision we make and every campaign we run.
+    </p>
+  </div>
+
+  <!-- 4-Column Grid Loop -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
+    @for (value of values; track value.title) {
+      <div class="flex flex-col items-center text-center">
+        
+        <!-- Light Green Rounded Icon Container -->
+        <div class="w-14 h-14 bg-[#e8f3ee] text-[#034b32] rounded-2xl flex items-center justify-center text-2xl mb-6 shrink-0">
+          <i [class]="value.icon"></i>
+        </div>
+
+        <!-- Title -->
+        <h3 class="text-lg font-bold text-gray-900 mb-3">
+          {{ value.title }}
+        </h3>
+
+        <!-- Description -->
+        <p class="text-gray-600 text-sm leading-relaxed max-w-xs">
+          {{ value.description }}
+        </p>
+
+      </div>
+    }
+  </div>
+</section>

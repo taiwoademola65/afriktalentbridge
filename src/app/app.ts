@@ -34,7 +34,12 @@ interface Link {
 interface section {
   title: string;
   links: Link[];
+}
 
+interface feature {
+  title: string;
+  description: string;
+  icon: string;
 }
 @Component({
   selector: 'app-root',
@@ -47,6 +52,9 @@ interface section {
 export class App {
   protected readonly title = signal('afriktalentbridge');
 
+  
+  consultationLink = '/contact';
+  servicesLink = '/services';
   navItems: NavItem[] = [
     { label: 'Home', path: '/' },
     { label: 'About', path: '/about' },
@@ -63,6 +71,12 @@ export class App {
   socialLinks: social[] = [
     { icon: 'fa-brands fa-linkedin-in', url: 'https://linkedin.com', label: 'LinkedIn' },
     { icon: 'fa-brands fa-facebook-f', url: 'https://facebook.com', label: 'Facebook' }
+  ]
+
+  ctaFeatures: feature[] = [
+    { title: 'Quick Turnaround', description: 'Fast response times and efficient project delivery to meet your timeline', icon: 'fa-regular fa-calendar-days' },
+
+    { title: 'Dedicated Support', description: 'Personal account management and responsive customer service.', icon: 'fa-solid fa-phone' },
   ]
 
   navSections: section[] = [

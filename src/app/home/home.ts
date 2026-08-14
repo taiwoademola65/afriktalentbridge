@@ -33,8 +33,6 @@ interface feature {
 })
 export class Home {
 
-  consultationLink = '/contact';
-  servicesLink = '/services';
   services: service[] = [
     {
       icon: 'fa-solid fa-chart-line',
