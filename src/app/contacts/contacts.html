@@ -1,1 +1,194 @@
-<p>contacts works!</p>
+<main class="mx-auto bg-green-800/93 h-100 text-center py-28 px-80">
+  <h1 class="font-bold text-5xl text-white mb-8">Get in Touch
+  </h1>
+  <p class="text-white text-md mb-10">Ready to transform your nonprofit's digital presence? Contact us for a free
+    consultation and let's discuss how we can help you achieve your goals.
+  </p>
+</main>
+
+<section class="max-w-6xl mx-auto py-20 px-2">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+
+    <!-- LEFT COLUMN: Contact Details & Highlights -->
+    <div class="lg:col-span-5 space-y-10">
+
+      <!-- Header -->
+      <div>
+        <h2 class="text-3xl font-extrabold text-gray-900 mb-3">
+          Contact Information
+        </h2>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          Reach out to us through any of these channels. We typically respond within 24-48 hours.
+        </p>
+      </div>
+
+      <!-- Contact Info Cards Loop -->
+      <div class="space-y-6">
+        @for (item of contactChannels; track item.title) {
+        <div class="flex items-start gap-4">
+          <!-- Icon Container -->
+          <div
+            class="w-12 h-12 bg-[#e8f3ee] text-[#034b32] rounded-2xl flex items-center justify-center text-lg shrink-0">
+            <i [class]="item.icon"></i>
+          </div>
+
+          <div>
+            <h4 class="text-sm font-bold text-gray-900 leading-none mb-1">
+              {{ item.title }}
+            </h4>
+            <p class="text-xs text-gray-500 mb-0.5">
+              {{ item.subtitle }}
+            </p>
+
+            <!-- Clickable link if 'link' exists (Email / Phone) -->
+            @if (item.link) {
+            <a [href]="item.link" class="text-sm font-semibold text-[#034b32] hover:underline">
+              {{ item.value }}
+            </a>
+            } @else {
+            <!-- Plain text (Location / Hours) -->
+            <p class="text-sm font-semibold text-[#034b32]">
+              {{ item.value }}
+            </p>
+            }
+          </div>
+        </div>
+        }
+      </div>
+
+      <!-- Why Choose Us List -->
+      <div class="pt-4 space-y-4">
+        <h3 class="text-lg font-bold text-gray-900">
+          Why Choose AfrikTalent Bridge?
+        </h3>
+
+        <div class="space-y-5">
+          @for (point of whyChoosePoints; track point.title) {
+          <p class="text-sm text-gray-600">
+            <strong class="text-[#034b32] font-bold">{{ point.title }}</strong>
+            {{ point.description }}
+          </p>
+          }
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN: Contact Form Card -->
+    <div class="lg:col-span-7 bg-[#f7faf8] border border-emerald-50 rounded-3xl p-8 md:p-10 shadow-sm">
+
+      <h3 class="text-2xl font-extrabold text-gray-900 mb-2">
+        Send Us a Message
+      </h3>
+      <p class="text-gray-600 text-sm mb-8 leading-relaxed">
+        Fill out the form below and we will get back to you as soon as possible.
+      </p>
+
+      <form (submit)="$event.preventDefault(); onSendMessage()" class="space-y-5">
+
+        <!-- Row 1: Full Name & Email -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-800 mb-1.5">
+              Full Name *
+            </label>
+            <input type="text" placeholder="John Doe"
+              class="w-full bg-white border border-gray-200 text-gray-800 placeholder-gray-400 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#034b32]"
+              required />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-800 mb-1.5">
+              Email Address *
+            </label>
+            <input type="email" placeholder="john@organization.org"
+              class="w-full bg-white border border-gray-200 text-gray-800 placeholder-gray-400 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#034b32]"
+              required />
+          </div>
+        </div>
+
+        <!-- Row 2: Organization Name & Phone -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-800 mb-1.5">
+              Organization Name
+            </label>
+            <input type="text" placeholder="Your NGO Name"
+              class="w-full bg-white border border-gray-200 text-gray-800 placeholder-gray-400 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#034b32]" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-800 mb-1.5">
+              Phone Number
+            </label>
+            <input type="tel" placeholder="+1 (555) 000-0000"
+              class="w-full bg-white border border-gray-200 text-gray-800 placeholder-gray-400 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#034b32]" />
+          </div>
+        </div>
+
+        <!-- Row 3: Service Dropdown -->
+        <div>
+          <label class="block text-xs font-bold text-gray-800 mb-1.5">
+            Service Interested In
+          </label>
+          <select
+            class="w-full bg-white border border-gray-200 text-gray-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#034b32]">
+            <option value="" disabled selected>Select a service</option>
+            @for (service of serviceOptions; track service) {
+            <option [value]="service">{{ service }}</option>
+            }
+          </select>
+        </div>
+
+        <!-- Row 4: Message Textarea -->
+        <div>
+          <label class="block text-xs font-bold text-gray-800 mb-1.5">
+            Message *
+          </label>
+          <textarea rows="4" placeholder="Tell us about your organization and how we can help..."
+            class="w-full bg-white border border-gray-200 text-gray-800 placeholder-gray-400 rounded-xl p-4 text-sm focus:outline-none focus:border-[#034b32] resize-y"
+            required></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit"
+          class="w-full bg-[#034b32] hover:bg-[#023b27] text-white font-bold py-3.5 rounded-xl text-sm transition-colors shadow-sm">
+          Send Message
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+</section>
+
+<div class="bg-green-100/20">
+<section class="max-w-6xl mx-auto py-16 px-2">
+  
+  <!-- Header -->
+  <div class="text-center max-w-2xl mx-auto mb-14">
+    <h2 class="text-2xl md:text-2xl font-extrabold text-gray-900 mb-3">
+      Frequently Asked Questions
+    </h2>
+    <p class="text-gray-600 text-sm md:text-base">
+      Have questions? We have answers.
+    </p>
+  </div>
+
+  <!-- 2x2 FAQ Cards Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+    @for (faq of faqs; track faq.question) {
+      <div class="bg-white border border-emerald-100/80 rounded-2xl p-8 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-md transition-shadow">
+        <h3 class="text-sm md:text-md font-bold text-gray-900 mb-3">
+          {{ faq.question }}
+        </h3>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          {{ faq.answer }}
+        </p>
+      </div>
+    }
+  </div>
+
+</section>
+</div>
