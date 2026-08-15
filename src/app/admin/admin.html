@@ -1,0 +1,268 @@
+<!-- Hero Section -->
+<main class="mx-auto bg-green-800/98 h-100 text-center py-20">
+  <h1 class="font-bold text-5xl text-white mb-8">Admin Dashboard</h1>
+  <p class="text-white text-md">Manage NGO campaigns, users, and analytics in one place</p>
+</main>
+
+<!-- Dashboard Stats Overview -->
+<section class="max-w-7xl mx-auto py-16 px-6">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <!-- Stat Card 1 -->
+    <div class="bg-white rounded-xl p-8 shadow-md border-l-4 border-[#034b32]">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-600 text-sm font-medium mb-2">Total NGOs</p>
+          <h3 class="text-3xl font-bold text-gray-900">{{ totalNgos }}</h3>
+        </div>
+        <div class="w-12 h-12 bg-[#e8f3ee] text-[#034b32] rounded-lg flex items-center justify-center text-xl">
+          <i class="fa-solid fa-handshake"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stat Card 2 -->
+    <div class="bg-white rounded-xl p-8 shadow-md border-l-4 border-[#034b32]">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-600 text-sm font-medium mb-2">Active Campaigns</p>
+          <h3 class="text-3xl font-bold text-gray-900">{{ activeCampaigns }}</h3>
+        </div>
+        <div class="w-12 h-12 bg-[#e8f3ee] text-[#034b32] rounded-lg flex items-center justify-center text-xl">
+          <i class="fa-solid fa-chart-line"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stat Card 3 -->
+    <div class="bg-white rounded-xl p-8 shadow-md border-l-4 border-[#034b32]">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-600 text-sm font-medium mb-2">Total Users</p>
+          <h3 class="text-3xl font-bold text-gray-900">{{ totalUsers }}</h3>
+        </div>
+        <div class="w-12 h-12 bg-[#e8f3ee] text-[#034b32] rounded-lg flex items-center justify-center text-xl">
+          <i class="fa-solid fa-users"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stat Card 4 -->
+    <div class="bg-white rounded-xl p-8 shadow-md border-l-4 border-[#034b32]">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-600 text-sm font-medium mb-2">Total Revenue</p>
+          <h3 class="text-3xl font-bold text-gray-900">{{ totalRevenue }}</h3>
+        </div>
+        <div class="w-12 h-12 bg-[#e8f3ee] text-[#034b32] rounded-lg flex items-center justify-center text-xl">
+          <i class="fa-solid fa-dollar-sign"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Management Sections Grid -->
+<section class="max-w-7xl mx-auto py-16 px-6">
+  <h2 class="text-3xl font-extrabold text-gray-900 mb-12">Management Tools</h2>
+  
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <!-- NGO Management Card -->
+    <div class="relative overflow-hidden bg-[#eaf3ed] rounded-3xl p-8 md:p-12">
+      <div class="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-[#d6e7dc] pointer-events-none"></div>
+      <div class="absolute -bottom-10 -left-10 w-36 h-36 rounded-full bg-[#f4efe1] pointer-events-none"></div>
+      
+      <div class="relative z-10 space-y-6">
+        <div class="w-12 h-12 bg-[#034b32] text-white rounded-xl flex items-center justify-center text-xl">
+          <i class="fa-solid fa-building"></i>
+        </div>
+        
+        <h3 class="text-2xl font-extrabold text-gray-900">NGO Management</h3>
+        <p class="text-gray-600 text-sm md:text-base leading-relaxed">
+          View, approve, and manage all registered NGOs on the platform. Monitor their profiles, campaigns, and activity status.
+        </p>
+        
+        <div class="space-y-3 pt-2">
+          <div class="flex items-center gap-3">
+            <i class="fa-regular fa-circle-check text-[#034b32] text-lg"></i>
+            <span class="text-gray-700 text-sm font-medium">Approve new NGO registrations</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <i class="fa-regular fa-circle-check text-[#034b32] text-lg"></i>
+            <span class="text-gray-700 text-sm font-medium">Monitor NGO performance</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <i class="fa-regular fa-circle-check text-[#034b32] text-lg"></i>
+            <span class="text-gray-700 text-sm font-medium">Manage profiles and settings</span>
+          </div>
+        </div>
+        
+        <button class="inline-flex items-center gap-2.5 bg-[#034b32] hover:bg-[#023b27] text-white font-bold text-sm px-6 py-3.5 rounded-xl transition-colors shadow-sm w-full justify-center">
+          Manage NGOs
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Campaign Management Card -->
+    <div class="relative overflow-hidden bg-[#eaf3ed] rounded-3xl p-8 md:p-12">
+      <div class="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-[#d6e7dc] pointer-events-none"></div>
+      <div class="absolute -bottom-10 -left-10 w-36 h-36 rounded-full bg-[#f4efe1] pointer-events-none"></div>
+      
+      <div class="relative z-10 space-y-6">
+        <div class="w-12 h-12 bg-[#034b32] text-white rounded-xl flex items-center justify-center text-xl">
+          <i class="fa-solid fa-megaphone"></i>
+        </div>
+        
+        <h3 class="text-2xl font-extrabold text-gray-900">Campaign Management</h3>
+        <p class="text-gray-600 text-sm md:text-base leading-relaxed">
+          Oversee all active campaigns, track performance metrics, and manage campaign content across the platform.
+        </p>
+        
+        <div class="space-y-3 pt-2">
+          <div class="flex items-center gap-3">
+            <i class="fa-regular fa-circle-check text-[#034b32] text-lg"></i>
+            <span class="text-gray-700 text-sm font-medium">View campaign analytics</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <i class="fa-regular fa-circle-check text-[#034b32] text-lg"></i>
+            <span class="text-gray-700 text-sm font-medium">Approve campaign posts</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <i class="fa-regular fa-circle-check text-[#034b32] text-lg"></i>
+            <span class="text-gray-700 text-sm font-medium">Track engagement metrics</span>
+          </div>
+        </div>
+        
+        <button class="inline-flex items-center gap-2.5 bg-[#034b32] hover:bg-[#023b27] text-white font-bold text-sm px-6 py-3.5 rounded-xl transition-colors shadow-sm w-full justify-center">
+          View Campaigns
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- User Management Card -->
+    <div class="relative overflow-hidden bg-[#eaf3ed] rounded-3xl p-8 md:p-12">
+      <div class="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-[#d6e7dc] pointer-events-none"></div>
+      <div class="absolute -bottom-10 -left-10 w-36 h-36 rounded-full bg-[#f4efe1] pointer-events-none"></div>
+      
+      <div class="relative z-10 space-y-6">
+        <div class="w-12 h-12 bg-[#034b32] text-white rounded-xl flex items-center justify-center text-xl">
+          <i class="fa-solid fa-user-tie"></i>
+        </div>
+        
+        <h3 class="text-2xl font-extrabold text-gray-900">User Management</h3>
+        <p class="text-gray-600 text-sm md:text-base leading-relaxed">
+          Manage platform users, assign roles, and control access permissions for administrators and team members.
+        </p>
+        
+        <div class="space-y-3 pt-2">
+          <div class="flex items-center gap-3">
+            <i class="fa-regular fa-circle-check text-[#034b32] text-lg"></i>
+            <span class="text-gray-700 text-sm font-medium">Create and manage user accounts</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <i class="fa-regular fa-circle-check text-[#034b32] text-lg"></i>
+            <span class="text-gray-700 text-sm font-medium">Assign admin roles</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <i class="fa-regular fa-circle-check text-[#034b32] text-lg"></i>
+            <span class="text-gray-700 text-sm font-medium">Monitor user activity</span>
+          </div>
+        </div>
+        
+        <button class="inline-flex items-center gap-2.5 bg-[#034b32] hover:bg-[#023b27] text-white font-bold text-sm px-6 py-3.5 rounded-xl transition-colors shadow-sm w-full justify-center">
+          Manage Users
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Analytics & Reports Card -->
+    <div class="relative overflow-hidden bg-[#eaf3ed] rounded-3xl p-8 md:p-12">
+      <div class="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-[#d6e7dc] pointer-events-none"></div>
+      <div class="absolute -bottom-10 -left-10 w-36 h-36 rounded-full bg-[#f4efe1] pointer-events-none"></div>
+      
+      <div class="relative z-10 space-y-6">
+        <div class="w-12 h-12 bg-[#034b32] text-white rounded-xl flex items-center justify-center text-xl">
+          <i class="fa-solid fa-chart-pie"></i>
+        </div>
+        
+        <h3 class="text-2xl font-extrabold text-gray-900">Analytics & Reports</h3>
+        <p class="text-gray-600 text-sm md:text-base leading-relaxed">
+          Generate comprehensive reports on platform performance, user engagement, and revenue metrics.
+        </p>
+        
+        <div class="space-y-3 pt-2">
+          <div class="flex items-center gap-3">
+            <i class="fa-regular fa-circle-check text-[#034b32] text-lg"></i>
+            <span class="text-gray-700 text-sm font-medium">Platform performance metrics</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <i class="fa-regular fa-circle-check text-[#034b32] text-lg"></i>
+            <span class="text-gray-700 text-sm font-medium">Generate custom reports</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <i class="fa-regular fa-circle-check text-[#034b32] text-lg"></i>
+            <span class="text-gray-700 text-sm font-medium">Export data and analytics</span>
+          </div>
+        </div>
+        
+        <button class="inline-flex items-center gap-2.5 bg-[#034b32] hover:bg-[#023b27] text-white font-bold text-sm px-6 py-3.5 rounded-xl transition-colors shadow-sm w-full justify-center">
+          View Analytics
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quick Actions Section -->
+<section class="max-w-7xl mx-auto py-16 px-6">
+  <h2 class="text-3xl font-extrabold text-gray-900 mb-8">Quick Actions</h2>
+  
+  <div class="bg-[#F4F9F5] rounded-2xl p-8 md:p-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      @for(action of quickActions; track action.title) {
+        <button class="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+          <div class="w-10 h-10 bg-[#034b32] text-white rounded-lg flex items-center justify-center text-lg mb-4">
+            <i [class]="action.icon"></i>
+          </div>
+          <h4 class="text-sm font-bold text-gray-900 text-left">{{ action.title }}</h4>
+        </button>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Recent Activity Section -->
+<section class="max-w-7xl mx-auto py-16 px-6 pb-20">
+  <h2 class="text-3xl font-extrabold text-gray-900 mb-8">Recent Activity</h2>
+  
+  <div class="bg-white rounded-xl shadow-md overflow-hidden">
+    <table class="w-full">
+      <thead>
+        <tr class="bg-[#F4F9F5] border-b border-gray-200">
+          <th class="px-6 py-4 text-left text-sm font-bold text-gray-900">Activity</th>
+          <th class="px-6 py-4 text-left text-sm font-bold text-gray-900">User</th>
+          <th class="px-6 py-4 text-left text-sm font-bold text-gray-900">Date</th>
+          <th class="px-6 py-4 text-left text-sm font-bold text-gray-900">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for(activity of recentActivity; track activity.id) {
+          <tr class="border-b border-gray-100 hover:bg-[#F4F9F5] transition-colors">
+            <td class="px-6 py-4 text-sm text-gray-700">{{ activity.title }}</td>
+            <td class="px-6 py-4 text-sm text-gray-600">{{ activity.user }}</td>
+            <td class="px-6 py-4 text-sm text-gray-600">{{ activity.date }}</td>
+            <td class="px-6 py-4">
+              <span [class]="'inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ' + 
+                (activity.status === 'Completed' ? 'bg-green-100 text-[#034b32]' : 'bg-yellow-100 text-yellow-800')">
+                {{ activity.status }}
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
