@@ -1,5 +1,8 @@
 import { Component } from '@angular/core';
 import { RouterLink } from "@angular/router";
+import { Navbar } from '../navbar/navbar';
+import { Footer } from '../footer/footer';
+import { CallAction } from '../call-action/call-action';
 interface service {
   icon: string
   describe: string
@@ -27,7 +30,7 @@ interface feature {
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink],
+  imports: [RouterLink, Navbar, Footer, CallAction],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })

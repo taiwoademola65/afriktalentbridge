@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { Navbar } from '../navbar/navbar';
+import { Footer } from '../footer/footer';
 
 interface item{
   title: string;
@@ -24,7 +26,7 @@ interface faq{
 
 @Component({
   selector: 'app-contacts',
-  imports: [],
+  imports: [Navbar, Footer],
   templateUrl: './contacts.html',
   styleUrl: './contacts.css',
 })

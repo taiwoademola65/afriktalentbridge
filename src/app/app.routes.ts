@@ -12,6 +12,6 @@ export const routes: Routes = [
   {path: 'about', component: About},
   {path: 'services', component: Services},
   {path: 'contact', component: Contacts},
-  {path: 'admin/:id', component: Admin, canActivate: [authGuard]},
+  {path: 'admin', component: Admin, canActivate: [authGuard]},
   {path: '**', component: ErrorPage},
 ];

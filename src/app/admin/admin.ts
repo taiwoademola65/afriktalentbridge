@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Navbar } from '../navbar/navbar';
+import { Footer } from '../footer/footer';
 
 interface QuickAction {
   title: string;
@@ -16,7 +18,7 @@ interface Activity {
 
 @Component({
   selector: 'app-admin',
-  imports: [CommonModule],
+  imports: [CommonModule, Navbar, Footer],
   templateUrl: './admin.html',
   styleUrl: './admin.css',
 })

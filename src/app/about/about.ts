@@ -1,4 +1,7 @@
 import { Component } from '@angular/core';
+import { Navbar } from '../navbar/navbar';
+import { Footer } from '../footer/footer';
+import { CallAction } from '../call-action/call-action';
 
 interface value{
   title: string;
@@ -14,7 +17,7 @@ interface Leader {
 }
 @Component({
   selector: 'app-about',
-  imports: [],
+  imports: [Navbar,Footer, CallAction],
   templateUrl: './about.html',
   styleUrl: './about.css',
 })

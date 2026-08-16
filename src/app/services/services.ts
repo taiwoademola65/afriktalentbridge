@@ -1,5 +1,8 @@
 import { Component } from '@angular/core';
 import { RouterLink } from "@angular/router";
+import { Navbar } from '../navbar/navbar';
+import { Footer } from '../footer/footer';
+import { CallAction } from '../call-action/call-action';
 
 interface ServicesInterface {
   icon: string;
@@ -11,7 +14,7 @@ interface ServicesInterface {
 
 @Component({
   selector: 'app-services',
-  imports: [RouterLink],
+  imports: [RouterLink, Navbar, CallAction, Footer],
   templateUrl: './services.html',
   styleUrl: './services.css',
 })

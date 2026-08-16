@@ -1,0 +1,21 @@
+<nav
+  class="navbar bg-[#F8F7F1] backdrop-blur-sm bg-transparent flex items-center shadow justify-between px-24 py-3 sticky top-0 left-0 w-full z-[999]">
+  <div class="flex items-center gap-3">
+    <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center p-1 shrink-0">
+      <img src="logo.png" alt="AfrikTalent Bridge Global logo" class="w-full h-full object-contain" />
+    </div>
+    <div class="leading-tight">
+      <span class="font-bold text-base block text-gray-900">AfrikTalent</span>
+      <span class="font-bold text-sm block text-[#f59e0b]">Bridge Global</span>
+    </div>
+  </div>
+
+  <ul class="nav-links inline-flex">
+    @for (item of navItems; track item.path) {
+    <li class="nav-item mx-5 text-md text-black-100 hover:text-green-700">
+      <a [routerLink]="item.path">{{item.label}}</a>
+    </li>
+    }
+  </ul>
+  <button class="bg-green-800 text-sm px-3 py-2 text-white rounded">Get Started</button>
+</nav>
